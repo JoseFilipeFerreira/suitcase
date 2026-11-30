@@ -58,7 +58,7 @@ services:
     depends_on:
       - nextcloud-mariadb
       - nextcloud-redis
-      - onlyoffice
+      - collabora
     networks:
       - caddy
       - default
@@ -69,22 +69,23 @@ services:
       # Plato
       plato.category: "Cloud"
 
-  onlyoffice:
-    image: onlyoffice/documentserver
-    container_name: onlyoffice
+  collabora:
+    image: collabora/code:latest
+    container_name: collabora
     restart: unless-stopped
     environment:
-      JWT_ENALBED: true
-      JWT_SECRET: ${ONLYOFFICE_JWT}
+      - username=${COLLABORA_USERNAME}
+      - password=${COLLABORA_PASSWORD}
+      - extra_params=--o:ssl.enable=false --o:ssl.termination=true
     ports:
-      - 9983:80
+      - 9980:9980
     networks:
       - caddy
       - default
     labels:
       # Caddy
-      caddy: onlyoffice.${WEBSITE}
-      caddy.reverse_proxy: "{{upstreams 80}}"
+      caddy: collabora.${WEBSITE}
+      caddy.reverse_proxy: "{{upstreams 9980}}"
 
 networks:
   default:
