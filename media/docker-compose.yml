@@ -111,15 +111,11 @@ services:
       - caddy
     labels:
       # Caddy
-      caddy: ${WEBSITE}
-      caddy.handle: /books*
-      caddy.handle.0_reverse_proxy: "{{upstreams 8083}}"
-      caddy.handle.0_reverse_proxy.0_header_up: "X-Script-Name /books"
-      caddy.handle.0_reverse_proxy.1_header_up: "X-Scheme {scheme}"
+      caddy: books.${WEBSITE}
+      caddy.reverse_proxy: "{{upstreams 8083}}"
       # Plato
       plato.category: "Media"
       plato.name: "Biblioteca dos Nhos"
-      plato.endpoint: "books"
 
   calibre:
     image: linuxserver/calibre:latest
